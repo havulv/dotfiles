@@ -3,9 +3,11 @@
 # --- mise: tools, env (~/.env secrets, PATH) and per-project config
 eval "$("$HOME/.local/bin/mise" activate zsh)"
 
+# --- state dirs (less won't create its own)
+mkdir -p "$XDG_STATE_HOME/zsh" "$XDG_STATE_HOME/less"
+
 # --- history
 HISTFILE="$XDG_STATE_HOME/zsh/history"
-[[ -d "${HISTFILE:h}" ]] || mkdir -p "${HISTFILE:h}"
 HISTSIZE=50000
 SAVEHIST=50000
 setopt share_history hist_ignore_all_dups hist_ignore_space extended_history
@@ -24,6 +26,10 @@ PROMPT='%n@%m %1~${vcs_info_msg_0_} %# '
 # --- keys: emacs-style line editing, fzf history/file search
 bindkey -e
 command -v fzf >/dev/null && source <(fzf --zsh)
+
+# --- linux: talk to the systemd user ssh-agent (linux/systemd/.../ssh-agent.service).
+# macOS provides SSH_AUTH_SOCK through launchd, so leave it alone there.
+[[ "$(uname -s)" == "Linux" ]] && export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 
 # --- aliases
 alias k=kubectl

@@ -36,4 +36,4 @@ golangci-lint   = "latest"
 [env]
 # Secrets, one KEY=value per line, never committed.
 _.file = { path = "~/.env", redact = true }
-_.path = ["~/.local/bin", "~/.scripts"]
+_.path = ["~/.local/bin", "~/.scripts", "~/go/bin"]  # ~/go/bin: `go install` output
