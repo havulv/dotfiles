@@ -1,30 +1,73 @@
-# Ghostty config, ported from the old kitty.conf.
-# Reference: `ghostty +show-config --default --docs`
+# Ghostty config, ported from the old kitty.conf (see git history:
+# config/.config/kitty/kitty.conf). Each section notes the kitty settings it
+# replaces; settings Ghostty has no equivalent for are listed at the end.
+# Reference: `ghostty +show-config --default --docs`, `ghostty +list-actions`
 
-# --- font (Fira Code from the Brewfile; Ghostty has Nerd Font/Powerline glyphs built in)
+# --- font  (font_family, font_size, symbol_map)
+# Fira Code comes from the Brewfile. Ghostty has Nerd Font/Powerline glyphs
+# built in, so kitty's symbol_map for PowerlineSymbols isn't needed.
 font-family = Fira Code
 font-size = 20
 
-# --- window
-background-opacity = 0.85
-window-padding-x = 5
-window-padding-y = 5
-window-decoration = false
-confirm-close-surface = false
-macos-titlebar-style = hidden
-quit-after-last-window-closed = false
-window-save-state = always
-
-# --- behaviour
+# --- cursor  (cursor_blink_interval 0, shell_integration no-cursor)
 cursor-style-blink = false
-mouse-hide-while-typing = false
+shell-integration-features = no-cursor
+
+# --- scrollback  (scrollback_lines 1000)
+scrollback-limit-lines = 1000
+
+# --- mouse  (mouse_hide_wait -1, terminal_select_modifier shift, detect_urls)
+# -1 in kitty means hide the pointer as soon as you type.
+mouse-hide-while-typing = true
+# Shift+drag always selects, even when an app has grabbed the mouse.
+mouse-shift-capture = never
+link-url = true
+
+# --- clipboard  (copy_on_select no, strip_trailing_spaces always,
+#                 clipboard_control write-clipboard write-primary no-append)
+# kitty let programs write to the clipboard but not read it.
 copy-on-select = false
 clipboard-trim-trailing-spaces = true
-scrollback-limit = 10000000
-shell-integration-features = no-cursor
+clipboard-write = allow
+clipboard-read = deny
+
+# --- bell  (enable_audio_bell no, visual_bell_duration 0,
+#            window_alert_on_bell yes, bell_on_tab yes)
+bell-features = no-system,no-audio,attention,title,no-border
+
+# --- window  (hide_window_decorations yes, window_padding_width 5,
+#              placement_strategy center, background_opacity 0.85,
+#              remember_window_size yes, confirm_os_window_close 0,
+#              macos_quit_when_last_window_closed no, sync_to_monitor yes)
+window-decoration = false
+macos-titlebar-style = hidden
+window-padding-x = 5
+window-padding-y = 5
+window-padding-balance = true
+background-opacity = 0.85
+window-save-state = always
+confirm-close-surface = false
+quit-after-last-window-closed = false
+window-vsync = true
+
+# --- splits = kitty "windows"  (active_border_color #00ff00,
+#                                 inactive_text_alpha 1.0)
+split-divider-color = #00ff00
+unfocused-split-opacity = 1
+
+# --- tabs  (tab_bar_edge bottom, tab_bar_min_tabs 2)
+# Show the tab bar only once there are 2+ tabs. The tab bar can only move to
+# the bottom on Linux (GTK); macOS tabs are native and stay at the top.
+window-show-tab-bar = auto
+gtk-tabs-location = bottom
+
+# --- macOS  (macos_option_as_alt no)
 macos-option-as-alt = false
 
-# --- colours (kitty theme)
+# --- updates  (update_check_interval 0)
+auto-update = off
+
+# --- colours  (foreground, background, selection_*, color0-15)
 foreground = #dddddd
 background = #000000
 selection-foreground = #000000
@@ -46,31 +89,78 @@ palette = 13=#fd28ff
 palette = 14=#14ffff
 palette = 15=#ffffff
 
-# --- keys (kitty used alt as its modifier)
+# --- keys  (kitty_mod alt; Ghostty's defaults are kept, like clear_all_shortcuts no)
+# clipboard
 keybind = alt+c=copy_to_clipboard
 keybind = alt+v=paste_from_clipboard
+keybind = alt+s=paste_from_selection
+keybind = shift+insert=paste_from_selection
+
+# scrolling
 keybind = alt+up=scroll_page_lines:-1
+keybind = alt+k=scroll_page_lines:-1
 keybind = alt+down=scroll_page_lines:1
+keybind = alt+j=scroll_page_lines:1
 keybind = alt+page_up=scroll_page_up
 keybind = alt+page_down=scroll_page_down
 keybind = alt+home=scroll_to_top
 keybind = alt+end=scroll_to_bottom
+# show_scrollback: kitty piped it to less; Ghostty opens it in the default app
+keybind = alt+h=write_scrollback_file:open
+
+# splits (kitty windows)
 keybind = alt+enter=new_split:auto
-keybind = alt+n=new_window
 keybind = alt+w=close_surface
 keybind = alt+]=goto_split:next
 keybind = alt+[=goto_split:previous
+# next_layout: the closest Ghostty has is zooming the current split (kitty's stack layout)
+keybind = alt+l=toggle_split_zoom
+
+# OS windows and tabs
+keybind = alt+n=new_window
 keybind = alt+t=new_tab
 keybind = alt+q=close_tab
 keybind = alt+right=next_tab
 keybind = alt+left=previous_tab
+keybind = alt+period=move_tab:1
+keybind = alt+comma=move_tab:-1
+# kitty's alt+1..0 jumped to the Nth *window*; Ghostty can't target splits by
+# number, so these jump to the Nth tab instead.
 keybind = alt+one=goto_tab:1
 keybind = alt+two=goto_tab:2
 keybind = alt+three=goto_tab:3
 keybind = alt+four=goto_tab:4
 keybind = alt+five=goto_tab:5
+keybind = alt+six=goto_tab:6
+keybind = alt+seven=goto_tab:7
+keybind = alt+eight=goto_tab:8
+keybind = alt+nine=goto_tab:9
+keybind = alt+zero=last_tab
+
+# font size
 keybind = alt+equal=increase_font_size:2
+keybind = alt+shift+equal=increase_font_size:2
+keybind = alt+kp_add=increase_font_size:2
 keybind = alt+minus=decrease_font_size:2
+keybind = alt+kp_subtract=decrease_font_size:2
 keybind = alt+backspace=reset_font_size
+
+# misc
 keybind = alt+f11=toggle_fullscreen
+keybind = alt+f10=toggle_maximize
 keybind = alt+f2=open_config
+keybind = alt+delete=reset
+# kitty_shell: the command palette is Ghostty's closest control interface
+keybind = alt+escape=toggle_command_palette
+# set_background_opacity 1 / default: Ghostty can only toggle between opaque and configured
+keybind = alt+a>one=toggle_background_opacity
+keybind = alt+a>d=toggle_background_opacity
+
+# --- no Ghostty equivalent (dropped)
+# scrollback_pager, pass_selection_to_program (alt+o), the hints kitten
+# (alt+e, alt+p>…), unicode_input (alt+u; use macOS's emoji picker),
+# move_window_forward/backward/to_top (alt+f, alt+b, alt+`), interactive
+# resize mode (alt+r), relative opacity steps (alt+a>m, alt+a>l),
+# tab_switch_strategy previous, tab bar styling (powerline style, colours,
+# separator, activity symbol), dim_opacity, marks, background images,
+# repaint/input delay.
