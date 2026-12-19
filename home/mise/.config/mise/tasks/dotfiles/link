@@ -10,7 +10,10 @@
 # A real file in the way is moved to ~/.local/state/dotfiles/backup/<timestamp>/.
 set -euo pipefail
 
-repo="${MISE_PROJECT_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
+# This file lives at <repo>/home/mise/.config/mise/tasks/dotfiles/ and is
+# symlinked into ~/.config/mise/tasks/dotfiles/, which makes it a global task
+# usable from any directory. Resolve the link to find the repo.
+repo="${DOTFILES_DIR:-$(cd "$(dirname "$(readlink -f "$0")")/../../../../../.." && pwd)}"
 target="${DOTFILES_TARGET:-$HOME}"
 dry_run="${usage_dry_run:-false}"
 unlink="${usage_unlink:-false}"

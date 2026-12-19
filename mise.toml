@@ -1,30 +1,13 @@
-# Repo-level tasks. Global tools live in home/mise/.config/mise/config.toml.
+# The dotfiles tasks (dotfiles:link, dotfiles:bootstrap, ...) are global file
+# tasks in home/mise/.config/mise/tasks/dotfiles/. Once linked they work from
+# any directory; including them here makes them work in a fresh clone too,
+# before anything is linked.
+[task_config]
+includes = ["home/mise/.config/mise/tasks"]
+
 [tools]
 shellcheck = "latest"
 
-[tasks.bootstrap]
-description = "Set up a new machine: links, tools, vim plugins, fonts"
-run = [
-  "mise run link",
-  "mise install",
-  "mise run vim-plugins",
-  "{% if os() == 'macos' %}mise run fonts{% endif %}",
-]
-
-[tasks.unlink]
-description = "Remove every symlink this repo created"
-run = "mise run link --unlink"
-
-[tasks.fonts]
-description = "Install fonts from the Brewfile (macOS)"
-run = """
-if command -v brew >/dev/null; then
-  brew bundle --file={{config_root}}/Brewfile
-else
-  echo "Homebrew not installed; skipping fonts. Install it from https://brew.sh, then run: mise run fonts"
-fi
-"""
-
 [tasks.lint]
 description = "shellcheck all scripts"
-run = "shellcheck -x mise-tasks/* home/bash/.bashrc home/scripts/.scripts/* linux/scripts/.scripts/*"
+run = "shellcheck -x home/mise/.config/mise/tasks/dotfiles/* home/bash/.bashrc home/scripts/.scripts/* linux/scripts/.scripts/*"

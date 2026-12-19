@@ -3,7 +3,10 @@
 #USAGE flag "--prune" help="Delete installed plugins that are no longer listed"
 set -euo pipefail
 
-repo="${MISE_PROJECT_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
+# This file lives at <repo>/home/mise/.config/mise/tasks/dotfiles/ and is
+# symlinked into ~/.config/mise/tasks/dotfiles/, which makes it a global task
+# usable from any directory. Resolve the link to find the repo.
+repo="${DOTFILES_DIR:-$(cd "$(dirname "$(readlink -f "$0")")/../../../../../.." && pwd)}"
 pack="${VIM_PACK_DIR:-$HOME/.vim/pack/dotfiles/start}"
 mkdir -p "$pack"
 

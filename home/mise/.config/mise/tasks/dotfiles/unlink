@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Remove every symlink the dotfiles repo created"
+#USAGE flag "-n --dry-run" help="Show what would be removed without touching anything"
+set -euo pipefail
+usage_unlink=true exec "$(dirname "$(readlink -f "$0")")/link"
