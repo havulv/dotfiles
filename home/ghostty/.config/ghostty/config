@@ -1,0 +1,76 @@
+# Ghostty config, ported from the old kitty.conf.
+# Reference: `ghostty +show-config --default --docs`
+
+# --- font (Fira Code from the Brewfile; Ghostty has Nerd Font/Powerline glyphs built in)
+font-family = Fira Code
+font-size = 20
+
+# --- window
+background-opacity = 0.85
+window-padding-x = 5
+window-padding-y = 5
+window-decoration = false
+confirm-close-surface = false
+macos-titlebar-style = hidden
+quit-after-last-window-closed = false
+window-save-state = always
+
+# --- behaviour
+cursor-style-blink = false
+mouse-hide-while-typing = false
+copy-on-select = false
+clipboard-trim-trailing-spaces = true
+scrollback-limit = 10000000
+shell-integration-features = no-cursor
+macos-option-as-alt = false
+
+# --- colours (kitty theme)
+foreground = #dddddd
+background = #000000
+selection-foreground = #000000
+selection-background = #fffacd
+palette = 0=#000000
+palette = 1=#cc0403
+palette = 2=#19cb00
+palette = 3=#cecb00
+palette = 4=#0d73cc
+palette = 5=#cb1ed1
+palette = 6=#0dcdcd
+palette = 7=#dddddd
+palette = 8=#767676
+palette = 9=#f2201f
+palette = 10=#23fd00
+palette = 11=#fffd00
+palette = 12=#1a8fff
+palette = 13=#fd28ff
+palette = 14=#14ffff
+palette = 15=#ffffff
+
+# --- keys (kitty used alt as its modifier)
+keybind = alt+c=copy_to_clipboard
+keybind = alt+v=paste_from_clipboard
+keybind = alt+up=scroll_page_lines:-1
+keybind = alt+down=scroll_page_lines:1
+keybind = alt+page_up=scroll_page_up
+keybind = alt+page_down=scroll_page_down
+keybind = alt+home=scroll_to_top
+keybind = alt+end=scroll_to_bottom
+keybind = alt+enter=new_split:auto
+keybind = alt+n=new_window
+keybind = alt+w=close_surface
+keybind = alt+]=goto_split:next
+keybind = alt+[=goto_split:previous
+keybind = alt+t=new_tab
+keybind = alt+q=close_tab
+keybind = alt+right=next_tab
+keybind = alt+left=previous_tab
+keybind = alt+one=goto_tab:1
+keybind = alt+two=goto_tab:2
+keybind = alt+three=goto_tab:3
+keybind = alt+four=goto_tab:4
+keybind = alt+five=goto_tab:5
+keybind = alt+equal=increase_font_size:2
+keybind = alt+minus=decrease_font_size:2
+keybind = alt+backspace=reset_font_size
+keybind = alt+f11=toggle_fullscreen
+keybind = alt+f2=open_config

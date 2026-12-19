@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+#MISE description="Install/update vim plugins from vim-plugins.txt as native vim packages"
+#USAGE flag "--prune" help="Delete installed plugins that are no longer listed"
+set -euo pipefail
+
+repo="${MISE_PROJECT_ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
+pack="${VIM_PACK_DIR:-$HOME/.vim/pack/dotfiles/start}"
+mkdir -p "$pack"
+
+listed=()
+while read -r url ref _; do
+    [[ -z "$url" || "$url" == \#* ]] && continue
+    name="$(basename "$url" .git)"
+    listed+=("$name")
+    dir="$pack/$name"
+    if [[ -d "$dir/.git" ]]; then
+        echo "update  $name"
+        git -C "$dir" fetch --quiet --tags origin
+    else
+        echo "install $name"
+        git clone --quiet --recurse-submodules "$url" "$dir"
+    fi
+    if [[ -n "${ref:-}" && "$ref" != \#* ]]; then
+        git -C "$dir" checkout --quiet "$ref"
+    else
+        git -C "$dir" pull --quiet --ff-only
+    fi
+    git -C "$dir" submodule update --quiet --init --recursive
+done < "$repo/vim-plugins.txt"
+
+if [[ "${usage_prune:-false}" == "true" ]]; then
+    for dir in "$pack"/*/; do
+        name="$(basename "$dir")"
+        [[ " ${listed[*]} " == *" $name "* ]] || { echo "prune   $name"; rm -rf "$dir"; }
+    done
+fi
+
+# Build :help tags for every package.
+vim -Nu NONE -es -c 'silent! helptags ALL' -c 'qa!' || true
+echo "Done: ${#listed[@]} plugins in $pack"
