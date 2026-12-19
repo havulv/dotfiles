@@ -1,0 +1,39 @@
+# Global tools and environment, active in every shell via `mise activate`.
+# Add a tool with `mise use -g <tool>`, then commit this file.
+
+[settings]
+# Python CLIs (pypi:*) are installed with `uv tool install` when uv is present.
+# `mise lock` writes exact versions + checksums to mise.lock next to this file.
+lockfile = true
+
+[tools]
+# --- runtimes (replace rvm, the system python, manual GOPATH/cargo setup)
+python = "3"
+node   = "lts"
+go     = "latest"
+rust   = "stable"
+uv     = "latest"
+
+# --- CLI tools
+fzf        = "latest"
+ripgrep    = "latest"
+fd         = "latest"
+jq         = "latest"
+gh         = "latest"
+shellcheck = "latest"
+kubectl    = "latest"
+aws-cli    = "latest"
+"github:universal-ctags/ctags-nightly-build" = "latest"  # for vim-gutentags
+claude-code = "latest"
+
+# --- vim tooling (vim-go / govim / syntastic)
+gopls           = "latest"
+golangci-lint   = "latest"
+"go:golang.org/x/tools/cmd/goimports" = "latest"
+"pypi:flake8"   = "latest"
+"pypi:mypy"     = "latest"
+
+[env]
+# Secrets, one KEY=value per line, never committed.
+_.file = { path = "~/.env", redact = true }
+_.path = ["~/.local/bin", "~/.scripts"]

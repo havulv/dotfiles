@@ -1,0 +1,32 @@
+# ~/.config/git/config (global ignores come from ./ignore automatically)
+[core]
+    editor = vim
+[color]
+    ui = auto
+[init]
+    defaultBranch = root
+[pull]
+    rebase = true
+[push]
+    autoSetupRemote = true
+[fetch]
+    prune = true
+
+[url "ssh://git@github.com/"]
+    insteadOf = https://github.com/
+[url "ssh://git@gitlab.com/"]
+    insteadOf = https://gitlab.com/
+
+# Personal identity for personal checkouts
+[includeIf "gitdir:~/havulv/"]
+    path = personal
+[includeIf "gitdir:~/github/"]
+    path = personal
+[includeIf "gitdir:~/gitlab/"]
+    path = personal
+[includeIf "gitdir:~/srht/"]
+    path = personal
+
+# Machine-specific settings (work identity, signing keys): not in the repo
+[include]
+    path = local

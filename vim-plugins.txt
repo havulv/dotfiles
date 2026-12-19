@@ -1,0 +1,20 @@
+# Vim plugins, installed as native Vim packages (:help packages) into
+# ~/.vim/pack/dotfiles/start/<name> by `mise run vim-plugins`.
+# Format: <git url> [ref]   (ref = tag, branch or commit to pin; default branch if omitted)
+https://github.com/tpope/vim-fugitive
+https://github.com/tpope/vim-surround
+https://github.com/tpope/vim-abolish
+https://github.com/junegunn/fzf          # provides fzf#run, required by fzf.vim
+https://github.com/junegunn/fzf.vim
+https://github.com/junegunn/goyo.vim
+https://github.com/preservim/nerdtree
+https://github.com/vim-syntastic/syntastic
+https://github.com/vim-test/vim-test
+https://github.com/ludovicchabant/vim-gutentags
+https://github.com/vimwiki/vimwiki
+https://github.com/alx741/vinfo
+https://github.com/rust-lang/rust.vim
+https://github.com/fatih/vim-go
+https://github.com/govim/govim
+https://github.com/vim-airline/vim-airline   # replaces powerline (needs +python3, which macOS vim lacks)
+# https://github.com/tools-life/taskwiki     # needs +python3; re-enable with a python-enabled vim
