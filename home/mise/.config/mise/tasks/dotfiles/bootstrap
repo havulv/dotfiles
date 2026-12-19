@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Set up this machine from the dotfiles: links, tools, vim plugins, fonts"
+set -euo pipefail
+here="$(dirname "$(readlink -f "$0")")"
+
+"$here/link"
+mise install
+"$here/vim-plugins"
+[[ "$(uname -s)" == "Darwin" ]] && "$here/fonts"
+echo "Bootstrap complete. Open a new shell (exec zsh -l) to pick up the changes."

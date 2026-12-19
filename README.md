@@ -9,12 +9,12 @@ every tool and runtime and runs the tasks below. Homebrew is used only for fonts
 curl https://mise.run | sh                       # installs ~/.local/bin/mise
 git clone git@github.com:havulv/dotfiles.git ~/havulv/dotfiles
 cd ~/havulv/dotfiles
-mise trust && mise run bootstrap
+mise trust && mise run dotfiles:bootstrap
 exec zsh -l
 ```
 
-`bootstrap` runs `link`, then `mise install` (global tools), then `vim-plugins`,
-then `fonts` (macOS only, needs Homebrew).
+`dotfiles:bootstrap` runs `link`, then `mise install` (global tools), then
+`vim-plugins`, then `fonts` (macOS only, needs Homebrew).
 
 ## Layout
 
@@ -22,30 +22,34 @@ then `fonts` (macOS only, needs Homebrew).
 home/<package>/...     files mirrored into $HOME (all platforms)
 linux/<package>/...    files mirrored into $HOME on Linux only (Arch: i3, X, systemd, ...)
 linux/packages.txt     pacman/yay packages from the old Arch install
-mise-tasks/            file tasks (link, vim-plugins)
-mise.toml              repo tasks
+mise.toml              includes the dotfiles tasks for a fresh clone; `lint`
 vim-plugins.txt        vim plugins, installed as native vim packages
 Brewfile               fonts
 ```
 
-`home/mise/.config/mise/config.toml` holds the global tool list and environment.
+`home/mise/.config/mise/config.toml` holds the global tool list and environment, and
+`home/mise/.config/mise/tasks/dotfiles/` holds the `dotfiles:*` tasks. Both are linked
+into `~/.config/mise/`, so the tools and tasks work from any directory, not just
+this repo.
 
 ## Tasks
 
+Run these from any directory (`lint` only inside the repo).
+
 | Task | What it does |
 |---|---|
-| `mise run link [pkg...]` | Symlinks each file into `$HOME`. `--dry-run` previews; anything in the way is backed up to `~/.local/state/dotfiles/backup/`. |
-| `mise run unlink` | Removes every symlink that points into this repo. |
-| `mise run vim-plugins` | Clones or updates the plugins in `vim-plugins.txt` into `~/.vim/pack/dotfiles/start`. `--prune` removes unlisted plugins. |
-| `mise run fonts` | `brew bundle` from the Brewfile. |
+| `mise run dotfiles:link [pkg...]` | Symlinks each file into `$HOME`. `--dry-run` previews; anything in the way is backed up to `~/.local/state/dotfiles/backup/`. |
+| `mise run dotfiles:unlink` | Removes every symlink that points into this repo. |
+| `mise run dotfiles:vim-plugins` | Clones or updates the plugins in `vim-plugins.txt` into `~/.vim/pack/dotfiles/start`. `--prune` removes unlisted plugins. |
+| `mise run dotfiles:fonts` | `brew bundle` from the Brewfile. |
 | `mise run lint` | Runs shellcheck on the scripts. |
 
 ## Common changes
 
 - **Add a tool:** `mise use -g ripgrep`, then commit `home/mise/.config/mise/config.toml`.
   Python CLIs use the `pypi:` backend (`mise use -g pypi:httpie`), which installs with `uv tool install`.
-- **Add a config file:** put it under `home/<app>/` at its path relative to `$HOME`, then run `mise run link <app>`.
-- **Add a vim plugin:** add its URL (and optionally a tag or commit to pin) to `vim-plugins.txt`, then run `mise run vim-plugins`.
+- **Add a config file:** put it under `home/<app>/` at its path relative to `$HOME`, then run `mise run dotfiles:link <app>`.
+- **Add a vim plugin:** add its URL (and optionally a tag or commit to pin) to `vim-plugins.txt`, then run `mise run dotfiles:vim-plugins`.
 
 ## Secrets and per-machine settings (not in the repo)
 

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Install fonts from the dotfiles Brewfile (macOS)"
+set -euo pipefail
+repo="${DOTFILES_DIR:-$(cd "$(dirname "$(readlink -f "$0")")/../../../../../.." && pwd)}"
+
+if command -v brew >/dev/null; then
+    brew bundle --file="$repo/Brewfile"
+else
+    echo "Homebrew not installed; skipping fonts. Install it from https://brew.sh, then run: mise run dotfiles:fonts"
+fi
