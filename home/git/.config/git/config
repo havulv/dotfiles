@@ -12,6 +12,18 @@
 [fetch]
     prune = true
 
+# Sign every commit and tag with SSH. The key itself is machine-specific:
+# set `user.signingkey` in ./local (and add it to ./allowed_signers).
+# Without a signing key, commits fail rather than going out unsigned.
+[gpg]
+    format = ssh
+[gpg "ssh"]
+    allowedSignersFile = ~/.config/git/allowed_signers
+[commit]
+    gpgsign = true
+[tag]
+    gpgsign = true
+
 [url "ssh://git@github.com/"]
     insteadOf = https://github.com/
 [url "ssh://git@gitlab.com/"]
