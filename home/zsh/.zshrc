@@ -3,6 +3,9 @@
 # --- mise: tools, env (~/.env secrets, PATH) and per-project config
 eval "$("$HOME/.local/bin/mise" activate zsh)"
 
+# --- fnox: secrets from the macOS Keychain (~/.config/fnox/config.toml, plus any project fnox.toml)
+eval "$(fnox activate zsh)"
+
 # --- state dirs (less won't create its own)
 mkdir -p "$XDG_STATE_HOME/zsh" "$XDG_STATE_HOME/less"
 

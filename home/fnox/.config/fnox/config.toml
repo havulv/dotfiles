@@ -1,0 +1,12 @@
+# Global fnox secrets, loaded in every directory.
+# Values live in the macOS Keychain (service "fnox"); this file holds only names.
+# Add one:   pbpaste | fnox set --global NAME     (or: fnox set --global NAME, hidden prompt)
+# Use one:   fnox exec -- <command>, or automatically in zsh via `fnox activate zsh`
+default_provider = "keychain"
+
+[providers.keychain]
+type = "keychain"
+service = "fnox"
+
+[secrets]
+VULTR_API_KEY= { provider = "keychain", value = "VULTR_API_KEY" }
