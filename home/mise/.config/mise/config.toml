@@ -40,6 +40,10 @@ trivy = "latest"
 kubeconform = "latest"
 "pypi:yamllint" = "latest"
 actionlint = "latest"
+cargo-deny = "latest"
+hadolint = "latest"
+lima = "latest"
+"cargo:cargo-mutants" = "latest"
 
 [env]
 # Secrets, one KEY=value per line, never committed.
