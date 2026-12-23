@@ -1,0 +1,10 @@
+# Global Lima defaults ($LIMA_HOME/_config/default.yaml).
+# Used for any setting an instance's lima.yaml leaves unset; re-applied on
+# every `limactl start`. See `limactl tmpl copy template:default -` for all keys.
+
+# Use Apple's Virtualization.framework, never QEMU, unless a template
+# explicitly needs it (Windows, FreeBSD, Debian 11 and some experimental ones
+# set `vmType: qemu` themselves; QEMU isn't installed, so those fail
+# loudly instead of quietly falling back to slow emulation).
+# For a hard ban, put this in _config/override.yaml instead.
+vmType: vz
