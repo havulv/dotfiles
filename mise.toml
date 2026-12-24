@@ -9,20 +9,23 @@ includes = ["home/mise/.config/mise/tasks"]
 actionlint = "latest"
 gitleaks   = "latest"
 jq         = "latest"
-python     = "3"
 shellcheck = "latest"
 
 [tasks.check]
-description = "Run every check (this is what CI runs)"
-depends = ["lint", "syntax", "secrets", "test:*"]
+description = "Run every check (CI splits these between Linux and macOS)"
+depends = ["lint", "syntax:*", "secrets", "test:*"]
 
 [tasks.lint]
 description = "shellcheck all scripts, actionlint the workflows"
 run = ["shellcheck -x home/mise/.config/mise/tasks/dotfiles/* home/bash/.bashrc home/scripts/.scripts/* home/claude/.claude/hooks/* linux/scripts/.scripts/* tests/*.sh", "actionlint"]
 
-[tasks.syntax]
-description = "Parse the zsh, TOML and JSON files"
-run = "tests/syntax.sh"
+[tasks."syntax:zsh"]
+description = "Parse the zsh startup files"
+run = ["zsh -n home/zsh/.zshenv", "zsh -n home/zsh/.zprofile", "zsh -n home/zsh/.zshrc"]
+
+[tasks."syntax:data"]
+description = "Parse the TOML and JSON files"
+run = "tests/data.sh"
 
 [tasks.secrets]
 description = "Scan the full git history for secrets"

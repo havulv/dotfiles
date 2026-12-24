@@ -43,9 +43,9 @@ Run these from any directory (`check` and the tasks below it only inside the rep
 | `mise run dotfiles:unlink` | Removes every symlink that points into this repo. |
 | `mise run dotfiles:vim-plugins` | Clones or updates the plugins in `vim-plugins.txt` into `~/.vim/pack/dotfiles/start`. `--prune` removes unlisted plugins. |
 | `mise run dotfiles:fonts` | `brew bundle` from the Brewfile. |
-| `mise run check` | Runs every check below; CI runs the same on Linux and macOS. |
+| `mise run check` | Runs every check below; CI splits them between Linux and macOS. |
 | `mise run lint` | Runs shellcheck on the scripts and actionlint on the workflows. |
-| `mise run syntax` | Parses the zsh, TOML and JSON files. |
+| `mise run 'syntax:*'` | Parses the zsh, TOML and JSON files. |
 | `mise run secrets` | Scans the git history with gitleaks. |
 | `mise run 'test:*'` | Tests the Claude hook and settings, and `dotfiles:link`. |
 

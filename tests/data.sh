@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Parses the zsh startup files and every tracked TOML and JSON file.
+# Parses every tracked TOML and JSON file. Needs Python 3.11+ for tomllib.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -9,7 +9,6 @@ check() {
     if "$@" "$file"; then echo "ok    $file"; else echo "FAIL  $file"; failures=$((failures + 1)); fi
 }
 
-for file in home/zsh/.z*; do check "$file" zsh -n; done
 while IFS= read -r file; do check "$file" jq empty; done < <(git ls-files '*.json')
 while IFS= read -r file; do
     check "$file" python3 -c 'import sys, tomllib; tomllib.load(open(sys.argv[1], "rb"))'
