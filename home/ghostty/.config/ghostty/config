@@ -7,7 +7,7 @@
 # Fira Code comes from the Brewfile. Ghostty has Nerd Font/Powerline glyphs
 # built in, so kitty's symbol_map for PowerlineSymbols isn't needed.
 font-family = Fira Code
-font-size = 20
+font-size = 12
 
 # --- cursor  (cursor_blink_interval 0, shell_integration no-cursor)
 cursor-style-blink = false
@@ -39,7 +39,7 @@ bell-features = no-system,no-audio,attention,title,no-border
 #              placement_strategy center, background_opacity 0.85,
 #              remember_window_size yes, confirm_os_window_close 0,
 #              macos_quit_when_last_window_closed no, sync_to_monitor yes)
-window-decoration = false
+window-decoration = auto
 macos-titlebar-style = hidden
 window-padding-x = 5
 window-padding-y = 5
@@ -62,33 +62,33 @@ window-show-tab-bar = auto
 gtk-tabs-location = bottom
 
 # --- macOS  (macos_option_as_alt no)
-macos-option-as-alt = false
+macos-option-as-alt = true
 
 # --- updates  (update_check_interval 0)
 auto-update = off
 
-# --- colours  (foreground, background, selection_*, color0-15)
-foreground = #dddddd
-background = #000000
-selection-foreground = #000000
-selection-background = #fffacd
-palette = 0=#000000
-palette = 1=#cc0403
-palette = 2=#19cb00
-palette = 3=#cecb00
-palette = 4=#0d73cc
-palette = 5=#cb1ed1
-palette = 6=#0dcdcd
-palette = 7=#dddddd
-palette = 8=#767676
-palette = 9=#f2201f
-palette = 10=#23fd00
-palette = 11=#fffd00
-palette = 12=#1a8fff
-palette = 13=#fd28ff
-palette = 14=#14ffff
-palette = 15=#ffffff
-
+## --- colours  (foreground, background, selection_*, color0-15)
+# foreground = #dddddd
+# background = #000000
+# selection-foreground = #000000
+# selection-background = #fffacd
+# palette = 0=#000000
+# palette = 1=#cc0403
+# palette = 2=#19cb00
+# palette = 3=#cecb00
+# palette = 4=#0d73cc
+# palette = 5=#cb1ed1
+# palette = 6=#0dcdcd
+# palette = 7=#dddddd
+# palette = 8=#767676
+# palette = 9=#f2201f
+# palette = 10=#23fd00
+# palette = 11=#fffd00
+# palette = 12=#1a8fff
+# palette = 13=#fd28ff
+# palette = 14=#14ffff
+# palette = 15=#ffffff
+#
 # --- keys  (kitty_mod alt; Ghostty's defaults are kept, like clear_all_shortcuts no)
 # clipboard
 keybind = alt+c=copy_to_clipboard
