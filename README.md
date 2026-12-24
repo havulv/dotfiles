@@ -22,7 +22,8 @@ exec zsh -l
 home/<package>/...     files mirrored into $HOME (all platforms)
 linux/<package>/...    files mirrored into $HOME on Linux only (Arch: i3, X, systemd, ...)
 linux/packages.txt     pacman/yay packages from the old Arch install
-mise.toml              includes the dotfiles tasks for a fresh clone; `lint`
+mise.toml              includes the dotfiles tasks for a fresh clone; `check`, `lint`
+tests/                 scripts behind `mise run check`
 vim-plugins.txt        vim plugins, installed as native vim packages
 Brewfile               fonts
 ```
@@ -34,7 +35,7 @@ this repo.
 
 ## Tasks
 
-Run these from any directory (`lint` only inside the repo).
+Run these from any directory (`check` and the tasks below it only inside the repo).
 
 | Task | What it does |
 |---|---|
@@ -42,7 +43,11 @@ Run these from any directory (`lint` only inside the repo).
 | `mise run dotfiles:unlink` | Removes every symlink that points into this repo. |
 | `mise run dotfiles:vim-plugins` | Clones or updates the plugins in `vim-plugins.txt` into `~/.vim/pack/dotfiles/start`. `--prune` removes unlisted plugins. |
 | `mise run dotfiles:fonts` | `brew bundle` from the Brewfile. |
-| `mise run lint` | Runs shellcheck on the scripts. |
+| `mise run check` | Runs every check below; CI runs the same on Linux and macOS. |
+| `mise run lint` | Runs shellcheck on the scripts and actionlint on the workflows. |
+| `mise run syntax` | Parses the zsh, TOML and JSON files. |
+| `mise run secrets` | Scans the git history with gitleaks. |
+| `mise run 'test:*'` | Tests the Claude hook and settings, and `dotfiles:link`. |
 
 ## Common changes
 
