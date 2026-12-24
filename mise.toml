@@ -10,4 +10,4 @@ shellcheck = "latest"
 
 [tasks.lint]
 description = "shellcheck all scripts"
-run = "shellcheck -x home/mise/.config/mise/tasks/dotfiles/* home/bash/.bashrc home/scripts/.scripts/* linux/scripts/.scripts/*"
+run = "shellcheck -x home/mise/.config/mise/tasks/dotfiles/* home/bash/.bashrc home/scripts/.scripts/* home/claude/.claude/hooks/* linux/scripts/.scripts/*"

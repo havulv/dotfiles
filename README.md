@@ -49,6 +49,8 @@ Run these from any directory (`lint` only inside the repo).
 - **Add a tool:** `mise use -g ripgrep`, then commit `home/mise/.config/mise/config.toml`.
   Python CLIs use the `pypi:` backend (`mise use -g pypi:httpie`), which installs with `uv tool install`.
 - **Add a config file:** put it under `home/<app>/` at its path relative to `$HOME`, then run `mise run dotfiles:link <app>`.
+- **Claude Code:** `home/claude/` holds the global `settings.json`, `CLAUDE.md` and hooks. `require-worktree.sh` denies edits
+  in a repo's main checkout; start with `CLAUDE_ALLOW_MAIN_CHECKOUT=1 claude` to bypass it. It needs `jq` (in the global mise config).
 - **Add a vim plugin:** add its URL (and optionally a tag or commit to pin) to `vim-plugins.txt`, then run `mise run dotfiles:vim-plugins`.
 
 ## Secrets and per-machine settings (not in the repo)
