@@ -17,7 +17,7 @@ depends = ["lint", "syntax:*", "secrets", "test:*"]
 
 [tasks.lint]
 description = "shellcheck all scripts, actionlint the workflows"
-run = ["shellcheck -x home/mise/.config/mise/tasks/dotfiles/* home/bash/.bashrc home/scripts/.scripts/* home/claude/.claude/hooks/* linux/scripts/.scripts/* tests/*.sh", "actionlint"]
+run = ["shellcheck -x home/mise/.config/mise/tasks/dotfiles/* home/bash/.bashrc home/scripts/.scripts/* home/claude/.claude/hooks/* .githooks/* linux/scripts/.scripts/* tests/*.sh", "actionlint"]
 
 [tasks."syntax:zsh"]
 description = "Parse the zsh startup files"
@@ -42,3 +42,8 @@ run = "tests/settings.sh"
 [tasks."test:link"]
 description = "Test dotfiles:link in a throwaway home"
 run = "tests/link.sh"
+
+# A relative path, so each worktree runs its own copy of the hooks.
+[tasks.hooks]
+description = "Turn on the git hooks in .githooks for this clone and its worktrees"
+run = "git config core.hooksPath .githooks"

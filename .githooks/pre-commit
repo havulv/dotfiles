@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs every check on the working tree before each commit.
+# Turn on once per clone with `mise run hooks`; dotfiles:bootstrap does too.
+set -euo pipefail
+
+# Git points these at the repository being committed to. The tests make their
+# own repositories, so they must not inherit them.
+index="$(git rev-parse --path-format=absolute --git-path index)"
+index="${GIT_INDEX_FILE:-$index}"
+# shellcheck disable=SC2046 # one variable name per word
+unset $(git rev-parse --local-env-vars)
+
+# `mise run secrets` only scans commits, so scan what is about to become one.
+GIT_INDEX_FILE="$index" mise exec -- gitleaks git --pre-commit --staged --no-banner --redact .
+exec mise run check
