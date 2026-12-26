@@ -13,7 +13,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# Between them the two jobs cover everything in `mise run check`.
+# Linux only: GitHub's macOS runners often never start, which fails the run.
+# Run `mise run check` on a Mac before pushing to cover macOS.
 jobs:
   linux:
     runs-on: ubuntu-latest
@@ -25,17 +26,6 @@ jobs:
           persist-credentials: false
       # Installs (and caches) only the tools in this repo's mise.toml.
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-      - run: "mise run lint ::: secrets ::: syntax:data ::: 'test:*'"
-
-  # Only what can behave differently on macOS, plus the zsh check because zsh is
-  # preinstalled here. The scripts run directly, so there is nothing to install.
-  macos:
-    runs-on: macos-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - run: tests/hook.sh
-      - run: tests/link.sh
-      - run: zsh -n home/zsh/.zshenv && zsh -n home/zsh/.zprofile && zsh -n home/zsh/.zshrc
+      # The runner image has no zsh, and syntax:zsh needs it.
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends zsh
+      - run: mise run check

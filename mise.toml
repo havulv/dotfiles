@@ -12,7 +12,7 @@ jq         = "latest"
 shellcheck = "latest"
 
 [tasks.check]
-description = "Run every check (CI splits these between Linux and macOS)"
+description = "Run every check (CI runs this on Linux only)"
 depends = ["lint", "syntax:*", "secrets", "test:*"]
 
 [tasks.lint]
