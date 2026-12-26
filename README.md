@@ -13,7 +13,7 @@ mise trust && mise run dotfiles:bootstrap
 exec zsh -l
 ```
 
-`dotfiles:bootstrap` runs `link`, then `mise install` (global tools), then
+`dotfiles:bootstrap` turns on the git hooks, runs `link`, then `mise install` (global tools), then
 `vim-plugins`, then `fonts` (macOS only, needs Homebrew).
 
 ## Layout
@@ -48,6 +48,7 @@ Run these from any directory (`check` and the tasks below it only inside the rep
 | `mise run 'syntax:*'` | Parses the zsh, TOML and JSON files. |
 | `mise run secrets` | Scans the git history with gitleaks. |
 | `mise run 'test:*'` | Tests the Claude hook and settings, and `dotfiles:link`. |
+| `mise run hooks` | Turns on the pre-commit hook, which runs `check` and scans staged changes for secrets. Once per clone; `dotfiles:bootstrap` does it too. |
 
 ## Common changes
 
