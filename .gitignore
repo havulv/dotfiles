@@ -19,3 +19,4 @@ linux/mpd/.config/mpd/db
 linux/mpd/.config/mpd/pid
 linux/mpd/.config/mpd/state
 linux/openttd/.openttd/save/
+.claude/worktrees/
