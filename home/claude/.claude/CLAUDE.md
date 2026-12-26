@@ -13,3 +13,29 @@
 - Stacks merge from the bottom up. That's only safe if the repository deletes merged branches, because GitHub then points the next pull request at the default branch. Otherwise it's merged into a dead branch and the work is lost. Check `gh repo view --json deleteBranchOnMerge` before stacking. If it's off, ask before changing it.
 - After each merge, check that the next pull request has the right base and that the merged work is in the default branch. If the diff shows merged lines, merge the default branch in. Never force-push.
 - Give these rules to every subagent that writes code or opens pull requests.
+
+# Checks: prove it locally before pushing
+
+- Before starting, find the command that proves the work: `mise tasks` lists a repository's checks. Run the narrowest one while iterating.
+- Before pushing, run the full local checks: `mise run check:full` where it exists, otherwise `mise run check`. Never push with `--no-verify`.
+- A green pull request may have had only the quick checks, so look at the default branch's run after a merge. If it's red, fix it forward.
+- Never add sleeps to code or tests. Wait on an event, a channel, a joined task or a ready line, and use a paused clock for time-based logic. Timers are only for when time itself is the point, such as a timeout or a rate limit.
+
+# Tools
+
+- Install tools with `mise use -g <tool>@latest`. Use brew only if mise has no backend for the tool, and say so.
+- Secrets come from fnox: `fnox exec -- <command>`. The user enters the values; never ask for them in the conversation or print them.
+- If a result depends on Linux, test it in a local Lima VM (`vz`, never QEMU) instead of pushing to CI to find out. No need to ask first.
+- Prefer pure Rust dependencies, native builds over containers, and containerd with nerdctl over Docker.
+
+# Context: keep it small
+
+- Send long output from builds, tests and logs to a file, then read only the failures or the lines needed.
+- If the same fix has failed twice, stop patching. Say what was ruled out, then find the cause or try a different approach.
+- When compacting, keep the goal, decisions and their reasons, worktree paths, branches, pull request numbers, and which checks passed or failed.
+
+# Instruction files: keep them short
+
+- Auto memory loads only in sessions started from the same project. A preference that applies everywhere belongs in this file, and a rule for one repository in that repository.
+- In a repository, put shared rules in `AGENTS.md` and import it from `CLAUDE.md` with `@AGENTS.md`. Write down only what the code, README and `mise tasks` don't show, and no generated overviews.
+- Keep each file well under 200 lines. Make a rule that must always hold a hook, and a multi-step procedure a skill.
