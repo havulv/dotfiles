@@ -12,6 +12,7 @@
 - If one depends on another, stack them: branch from the one below and use that branch as the base. Independent work targets the default branch. Say in each description where it is in the stack and what has to be merged first.
 - Stacks merge from the bottom up. That's only safe if the repository deletes merged branches, because GitHub then points the next pull request at the default branch. Otherwise it's merged into a dead branch and the work is lost. Check `gh repo view --json deleteBranchOnMerge` before stacking. If it's off, ask before changing it.
 - After each merge, check that the next pull request has the right base and that the merged work is in the default branch. If the diff shows merged lines, merge the default branch in. Never force-push.
+- As soon as a pull request can be merged, mark it with `gh pr ready <number>`: checks passed, no conflicts, and everything it waits for is done. Until then, keep it a draft and say in the description what it waits for.
 - Give these rules to every subagent that writes code or opens pull requests.
 
 # Checks: prove it locally before pushing
