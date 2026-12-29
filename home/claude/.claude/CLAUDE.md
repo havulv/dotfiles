@@ -35,6 +35,18 @@
 - If the same fix has failed twice, stop patching. Say what was ruled out, then find the cause or try a different approach.
 - When compacting, keep the goal, decisions and their reasons, worktree paths, branches, pull request numbers, and which checks passed or failed.
 
+# Knowledge: grow it as a tree
+
+This applies to documentation and to instruction files, in every repository.
+
+- Split a file when it has outgrown itself, not before: a document near 500 lines, an instruction file near 200. These are signals, not limits. A long file about one thing, such as a procedure followed from top to bottom, can stay whole.
+- Find the concepts in it and give each its own file, in a directory named after the parent: `README.md` becomes `docs/SECURITY.md`, which becomes `docs/security/API.md`. Split by what a reader looks for, never into `PART2` or `MISC`.
+- The parent stays at its path as the index: a short introduction, what applies to all children, and a table that says when to read each. Every file can be reached from the README or `AGENTS.md`.
+- Each fact has one place: move text and link to it, don't copy it. Before adding a file, look for the one that covers the subject. Merge children that stay tiny or are always read together.
+- Split in a pull request of its own that only moves text. Search the whole repository for the old path and headings, also in scripts and configuration, and fix the links and `#anchors`.
+- `AGENTS.md` grows into `.claude/rules/<topic>.md`, then `.claude/rules/<topic>/<concept>.md`. Link to each from `AGENTS.md`, because only Claude Code finds them by itself. Give each a `paths:` list in its frontmatter, so that it's only loaded with the files it's about. Splitting with `@` imports saves nothing: they're all loaded at the start.
+- Skills can't be nested: a long `SKILL.md` gets files next to it, which it links to.
+
 # Instruction files: keep them short
 
 - Auto memory loads only in sessions started from the same project. A preference that applies everywhere belongs in this file, and a rule for one repository in that repository.
