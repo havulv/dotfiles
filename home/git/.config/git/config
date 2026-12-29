@@ -42,3 +42,9 @@
 # Machine-specific settings (work identity, signing keys): not in the repo
 [include]
     path = local
+
+[alias]
+    poo = push origin HEAD
+    ap = add --patch
+    cb = checkout -b
+    cm = commit -sm
