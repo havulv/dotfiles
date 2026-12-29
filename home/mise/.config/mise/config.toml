@@ -6,6 +6,9 @@
 # `mise lock` writes exact versions + checksums to mise.lock next to this file.
 lockfile = true
 
+[settings.self_update]
+auto = true
+
 [tools]
 # --- runtimes (replace rvm, the system python, manual GOPATH/cargo setup)
 python = "3"
